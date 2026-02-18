@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=540, initial-scale=1.0">
+<title>焼肉職人代行 MEATY | 「失敗しない」焼肉屋をやるなら</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink: #E8007D;
+  --pink-dark: #C00069;
+  --pink-light: #FF4DAE;
+  --pink-pale: #FFF0F7;
+  --pink-pale2: #FFE0F2;
+  --white: #FFFFFF;
+  --off-white: #FAFAFA;
+  --gray-light: #F4F4F6;
+  --gray-mid: #E8E8EC;
+  --gray-text: #888;
+  --body: #1A1A1A;
+}
+
+html { font-size: 16px; }
+body {
+  background: var(--white);
+  color: var(--body);
+  font-family: 'Noto Sans JP', sans-serif;
+  width: 540px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+.site-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232,0,125,0.12);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 8px; }
+.nav-logo .icon { font-size: 20px; }
+.nav-logo .name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px; color: var(--pink);
+  letter-spacing: 2px; line-height: 1;
+}
+.nav-logo .sub {
+  font-size: 9px; color: var(--gray-text);
+  font-weight: 700; letter-spacing: 1px; margin-top: 2px;
+}
+.nav-cta {
+  background: var(--pink); color: var(--white);
+  font-size: 12px; font-weight: 900;
+  padding: 9px 16px; border-radius: 100px;
+  text-decoration: none; letter-spacing: 0.3px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ─── HERO ─── */
+.hero { background: var(--white); overflow: hidden; position: relative; }
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 95% 5%, rgba(232,0,125,0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 5% 85%, rgba(232,0,125,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  padding: 44px 24px 0;
+  position: relative; z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--pink-pale);
+  border: 1px solid rgba(232,0,125,0.25);
+  color: var(--pink); font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; padding: 6px 14px; border-radius: 100px;
+  margin-bottom: 24px;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--pink); border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+.hero-eyebrow {
+  font-size: 12px; font-weight: 700;
+  color: var(--gray-text); letter-spacing: 2px; margin-bottom: 12px;
+}
+.hero-h1 {
+  font-size: 40px; font-weight: 900;
+  line-height: 1.1; letter-spacing: -1px; color: var(--body); margin-bottom: 4px;
+}
+.hero-h1 .em { color: var(--pink); }
+.hero-h1 .big {
+  font-family: 'Oswald', sans-serif;
+  font-size: 54px; letter-spacing: -2px; display: block;
+}
+.hero-copy {
+  font-size: 15px; color: #444;
+  line-height: 1.8; margin: 20px 0 28px;
+}
+.hero-copy strong { color: var(--pink); font-weight: 900; }
+
+.hero-cta-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+
+.btn-line {
+  display: flex; align-items: center;
+  justify-content: center; gap: 10px;
+  background: var(--pink); color: var(--white);
+  font-weight: 900; font-size: 16px;
+  padding: 17px 24px; border-radius: 12px;
+  text-decoration: none; letter-spacing: 0.3px;
+  box-shadow: 0 8px 24px rgba(232,0,125,0.30);
+}
+.btn-note {
+  text-align: center; font-size: 11px;
+  color: var(--gray-text); letter-spacing: 0.5px;
+}
+
+.hero-img-wrap {
+  margin: 0; position: relative;
+  height: 240px; overflow: hidden;
+}
+.hero-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 55%;
+}
+.hero-img-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.55) 0%, transparent 45%);
+}
+
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 20px 24px; background: var(--gray-light);
+}
+.hero-tag {
+  background: var(--white); border: 1px solid var(--gray-mid);
+  color: #555; font-size: 12px; font-weight: 700;
+  padding: 5px 12px; border-radius: 100px;
+}
+
+/* ─── STATS ─── */
+.stat-strip {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  background: var(--pink); padding: 28px 16px;
+}
+.stat-item {
+  text-align: center; padding: 0 4px;
+  border-right: 1px solid rgba(255,255,255,0.25);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 36px; font-weight: 700;
+  color: var(--white); line-height: 1; margin-bottom: 6px;
+}
+.stat-num sup { font-size: 16px; vertical-align: super; }
+.stat-label { font-size: 11px; color: rgba(255,255,255,0.8); font-weight: 700; line-height: 1.4; }
+
+/* ─── SECTION ─── */
+.section { padding: 60px 24px; }
+.section-alt { background: var(--gray-light); }
+.section-pale { background: var(--pink-pale); }
+
+.label-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 900; letter-spacing: 3px;
+  color: var(--pink); text-transform: uppercase; margin-bottom: 16px;
+}
+.label-tag::before {
+  content: ''; width: 20px; height: 2px;
+  background: var(--pink); border-radius: 2px;
+}
+.sec-title {
+  font-size: 26px; font-weight: 900;
+  line-height: 1.3; letter-spacing: -0.5px; margin-bottom: 12px;
+}
+.sec-title .pk { color: var(--pink); }
+.sec-desc { font-size: 14px; color: #666; line-height: 1.8; }
+
+/* ─── PROBLEM ─── */
+.prob-list { margin-top: 32px; }
+.prob-item {
+  display: flex; align-items: flex-start;
+  padding: 22px 0; border-bottom: 1px solid var(--gray-mid);
+}
+.prob-item:first-child { border-top: 1px solid var(--gray-mid); }
+.prob-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 36px; font-weight: 700;
+  color: rgba(232,0,125,0.18); min-width: 52px; padding-top: 2px; line-height: 1;
+}
+.prob-strong { font-size: 17px; font-weight: 900; line-height: 1.35; margin-bottom: 5px; }
+.prob-sub { font-size: 12.5px; color: #888; line-height: 1.65; }
+
+/* ─── SOLUTION BANNER ─── */
+.sol-banner {
+  background: var(--pink); padding: 44px 24px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.sol-banner::before {
+  content: 'SOLVED';
+  position: absolute;
+  font-family: 'Oswald', sans-serif;
+  font-size: 110px; font-weight: 700;
+  color: rgba(255,255,255,0.07);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  white-space: nowrap; pointer-events: none;
+}
+.sol-banner .sl-label {
+  font-size: 10px; letter-spacing: 3px; color: rgba(255,255,255,0.7);
+  font-weight: 900; margin-bottom: 14px; position: relative;
+}
+.sol-banner .sl-title {
+  font-size: 24px; font-weight: 900; color: var(--white);
+  line-height: 1.45; position: relative;
+}
+
+/* ─── BENEFITS ─── */
+.benefits-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 32px;
+}
+.ben-card {
+  background: var(--white); border: 1.5px solid var(--gray-mid);
+  border-radius: 12px; padding: 20px 16px; position: relative; overflow: hidden;
+}
+.ben-card::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--pink); border-radius: 0 0 12px 12px;
+}
+.ben-card .b-n { font-size: 10px; font-weight: 900; color: var(--pink); letter-spacing: 2px; margin-bottom: 10px; }
+.ben-card .b-icon { font-size: 26px; margin-bottom: 8px; display: block; }
+.ben-card .b-title { font-size: 14px; font-weight: 900; line-height: 1.35; }
+
+.service-detail {
+  margin-top: 28px; background: var(--gray-light);
+  border-radius: 12px; padding: 24px 20px; border-left: 3px solid var(--pink);
+}
+.service-detail .sd-title {
+  font-size: 11px; font-weight: 900; color: var(--pink);
+  letter-spacing: 2px; margin-bottom: 12px;
+}
+.service-detail p { font-size: 13.5px; color: #444; line-height: 1.85; }
+.service-detail strong { color: var(--body); }
+
+/* ─── CTA BLOCK ─── */
+.cta-block {
+  padding: 52px 24px; background: var(--pink-pale); text-align: center;
+}
+.cta-block .cb-label {
+  font-size: 10px; letter-spacing: 3px; color: var(--pink); font-weight: 900; margin-bottom: 14px;
+}
+.cta-block .cb-title {
+  font-size: 22px; font-weight: 900; color: var(--body); line-height: 1.4; margin-bottom: 10px;
+}
+.cta-block .cb-sub {
+  font-size: 13px; color: #666; line-height: 1.75; margin-bottom: 24px;
+}
+.cta-note-sm { margin-top: 10px; font-size: 11px; color: var(--gray-text); }
+
+/* ─── QUALITY ─── */
+.q-cards { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.q-card {
+  background: var(--white); border-radius: 12px; padding: 22px 18px;
+  display: flex; align-items: flex-start; gap: 16px;
+  border: 1.5px solid var(--gray-mid);
+}
+.q-card .qi { font-size: 30px; min-width: 40px; text-align: center; }
+.q-card .qt { font-size: 15px; font-weight: 900; color: var(--pink); margin-bottom: 6px; }
+.q-card .qd { font-size: 13px; color: #555; line-height: 1.7; }
+
+/* ─── CASE STUDY ─── */
+.case-card {
+  background: var(--white); border: 1.5px solid var(--gray-mid);
+  border-radius: 16px; overflow: hidden; margin-top: 28px;
+}
+.case-photo {
+  width: 100%; height: 210px;
+  object-fit: cover; object-position: center; display: block;
+}
+.case-head {
+  background: var(--pink); padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-head .ch-num {
+  font-family: 'Oswald', sans-serif; font-size: 11px;
+  letter-spacing: 2px; color: rgba(255,255,255,0.7); font-weight: 700;
+}
+.case-head .ch-place { font-size: 15px; font-weight: 900; color: var(--white); }
+
+.case-meta-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 16px 20px 0; }
+.meta-tag {
+  background: var(--gray-light); color: #555; font-size: 11px;
+  font-weight: 700; padding: 4px 10px; border-radius: 100px;
+  border: 1px solid var(--gray-mid);
+}
+
+.case-prob {
+  padding: 12px 20px 16px; font-size: 15px; font-weight: 900;
+  color: var(--body); line-height: 1.4; border-bottom: 1px solid var(--gray-mid);
+}
+.case-prob::before {
+  content: '課題 ';
+  color: var(--pink); font-size: 10px; font-weight: 900;
+  letter-spacing: 1px; display: block; margin-bottom: 4px;
+}
+
+/* comparison table */
+.comp-wrap { padding: 0 20px; }
+.comp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0; }
+.comp-table thead th {
+  padding: 12px 8px 8px; font-size: 11px; font-weight: 900;
+  letter-spacing: 1px; text-align: right; color: #999;
+}
+.comp-table thead th:first-child { text-align: left; }
+.comp-table thead th:last-child { color: var(--pink); }
+.comp-table tbody td {
+  padding: 11px 8px; border-top: 1px solid var(--gray-mid);
+  font-size: 13px; vertical-align: middle;
+}
+.comp-table tbody td:first-child { color: #666; font-weight: 500; }
+.comp-table tbody td:nth-child(2) {
+  text-align: right; color: #bbb;
+  text-decoration: line-through; font-weight: 700;
+}
+.comp-table tbody td:nth-child(3) {
+  text-align: right; color: var(--pink);
+  font-weight: 900; font-size: 15px;
+}
+
+.case-point-box {
+  margin: 16px 20px 0;
+  background: var(--pink-pale); border: 1.5px solid rgba(232,0,125,0.2);
+  border-radius: 10px; padding: 16px;
+}
+.case-point-box .cp-head {
+  font-size: 12px; font-weight: 900; color: var(--pink);
+  letter-spacing: 1px; margin-bottom: 8px;
+}
+.case-point-box p { font-size: 13px; color: #444; line-height: 1.75; }
+
+.case-voice {
+  margin: 12px 20px 20px; background: var(--gray-light);
+  border-radius: 10px; padding: 16px; border-left: 3px solid var(--pink);
+}
+.case-voice .cv-label {
+  font-size: 10px; font-weight: 900; color: var(--pink);
+  letter-spacing: 2px; margin-bottom: 8px;
+}
+.case-voice p { font-size: 13px; color: #444; line-height: 1.75; }
+
+/* ─── FOR WHO ─── */
+.for-list { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+.for-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px; background: var(--white);
+  border: 1.5px solid var(--gray-mid); border-radius: 10px;
+}
+.fi-check {
+  width: 30px; height: 30px; background: var(--pink); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-size: 14px; font-weight: 900; flex-shrink: 0;
+}
+.fi-text { font-size: 14px; font-weight: 700; line-height: 1.4; }
+
+/* ─── FLOW ─── */
+.flow-list {
+  margin-top: 28px; display: flex; flex-direction: column;
+  gap: 0; position: relative;
+}
+.flow-list::before {
+  content: ''; position: absolute;
+  left: 19px; top: 20px; bottom: 20px; width: 2px;
+  background: linear-gradient(to bottom, var(--pink) 0%, rgba(232,0,125,0.1) 100%);
+}
+.flow-item { display: flex; gap: 18px; align-items: flex-start; padding-bottom: 28px; }
+.flow-item:last-child { padding-bottom: 0; }
+.flow-step {
+  width: 40px; height: 40px; background: var(--pink); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 700;
+  color: var(--white); flex-shrink: 0; position: relative; z-index: 1;
+  box-shadow: 0 0 0 4px var(--white);
+}
+.flow-text { padding-top: 8px; }
+.ft-title { font-size: 15px; font-weight: 900; margin-bottom: 4px; }
+.ft-desc { font-size: 13px; color: #777; line-height: 1.65; }
+
+/* ─── FAQ ─── */
+.faq-list { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.faq-item {
+  background: var(--white); border-radius: 10px; overflow: hidden;
+  border: 1.5px solid var(--gray-mid); transition: border-color 0.2s;
+}
+.faq-item.open { border-color: rgba(232,0,125,0.3); }
+.faq-q {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 16px; cursor: pointer; user-select: none;
+}
+.qb {
+  width: 22px; height: 22px; background: var(--pink); color: var(--white);
+  font-size: 12px; font-weight: 900; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.qt { font-size: 14px; font-weight: 700; flex: 1; line-height: 1.4; }
+.arrow {
+  font-size: 11px; color: var(--pink); transition: transform 0.2s;
+  flex-shrink: 0; margin-top: 3px;
+}
+.faq-item.open .arrow { transform: rotate(180deg); }
+.faq-a {
+  display: none; padding: 0 16px 16px 50px;
+  font-size: 13px; color: #555; line-height: 1.75;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ─── COMPANY ─── */
+.company-box {
+  background: var(--white); border: 1.5px solid var(--gray-mid);
+  border-radius: 12px; overflow: hidden; margin-top: 24px;
+}
+.co-row {
+  display: flex; gap: 16px; padding: 14px 18px;
+  border-bottom: 1px solid var(--gray-mid);
+}
+.co-row:last-child { border-bottom: none; }
+.co-label {
+  font-size: 11px; font-weight: 900; color: var(--pink);
+  letter-spacing: 1px; min-width: 64px; padding-top: 2px;
+}
+.co-value { font-size: 13px; color: #444; line-height: 1.65; }
+
+/* ─── FINAL CTA ─── */
+.final-cta {
+  background: linear-gradient(135deg, var(--pink) 0%, #FF4DAE 100%);
+  padding: 64px 24px; text-align: center; position: relative; overflow: hidden;
+}
+.final-cta::before {
+  content: 'MEATY'; position: absolute;
+  font-family: 'Oswald', sans-serif; font-size: 110px; font-weight: 700;
+  color: rgba(255,255,255,0.07);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  white-space: nowrap; pointer-events: none;
+}
+.fc-label {
+  font-size: 10px; letter-spacing: 3px; color: rgba(255,255,255,0.75);
+  font-weight: 900; margin-bottom: 16px; position: relative;
+}
+.fc-title {
+  font-size: 26px; font-weight: 900; color: var(--white);
+  line-height: 1.35; margin-bottom: 12px; position: relative;
+}
+.fc-sub {
+  font-size: 14px; color: rgba(255,255,255,0.85);
+  line-height: 1.75; margin-bottom: 28px; position: relative;
+}
+.btn-line-white {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--white); color: var(--pink); font-weight: 900; font-size: 16px;
+  padding: 17px 24px; border-radius: 12px; text-decoration: none;
+  letter-spacing: 0.3px; position: relative;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.fc-note {
+  margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.65); position: relative;
+}
+
+/* ─── FOOTER ─── */
+footer { background: #111; padding: 28px 24px; text-align: center; }
+.footer-logo {
+  font-family: 'Oswald', sans-serif; font-size: 20px;
+  color: var(--pink); letter-spacing: 3px; margin-bottom: 6px;
+}
+.footer-copy { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.5px; }
+
+/* ─── ANIMATIONS ─── */
+.fade-up {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-logo">
+    <span class="icon">🐄</span>
+    <div>
+      <div class="name">MEATY</div>
+      <div class="sub">焼肉職人代行</div>
+    </div>
+  </div>
+  <a href="#line-cta" class="nav-cta">🟢 LINE登録</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      焼肉屋開業・運営の新常識
+    </div>
+    <div class="hero-eyebrow">「失敗しない」焼肉屋をやるなら</div>
+    <h1 class="hero-h1">
+      包丁も職人も<br>
+      <span class="em big">いらない。</span>
+    </h1>
+    <p class="hero-copy">
+      <strong>バイトだけで回る焼肉店</strong>が実現。<br>
+      厨房の仕込み・カット・目利きを<br>
+      すべて職人品質で代行します。
+    </p>
+    <div class="hero-cta-wrap">
+      <a href="#" class="btn-line">🟢 LINE追加して特典を受け取る</a>
+      <div class="btn-note">登録無料 ・ 初期費用0円 ・ 無料相談何度でもOK</div>
+    </div>
+  </div>
+
+  <div class="hero-img-wrap">
+    <img
+      src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1080&q=80"
+      alt="A5和牛 焼肉"
+    />
+  </div>
+
+  <div class="hero-tags">
+    <span class="hero-tag">#A5和牛</span>
+    <span class="hero-tag">#ロスなし</span>
+    <span class="hero-tag">#仕込み不要</span>
+    <span class="hero-tag">#即提供可能</span>
+    <span class="hero-tag">#職人不要</span>
+    <span class="hero-tag">#初期費用0円</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stat-strip">
+  <div class="stat-item">
+    <div class="stat-num">100<sup>%</sup></div>
+    <div class="stat-label">歩留まり率<br>を実現</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">0<sup>円</sup></div>
+    <div class="stat-label">職人人件費<br>初期費用</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">140<sup>%</sup></div>
+    <div class="stat-label">1人前利益<br>が改善</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section fade-up">
+  <div class="label-tag">PROBLEM</div>
+  <h2 class="sec-title">こんなお悩み<br><span class="pk">ありませんか？</span></h2>
+  <p class="sec-desc">焼肉店経営の「あるある」な課題、MEATYがまとめて解決します。</p>
+
+  <div class="prob-list">
+    <div class="prob-item">
+      <div class="prob-num">01</div>
+      <div>
+        <div class="prob-strong">職人が採れない<br>辞められたら終わる</div>
+        <div class="prob-sub">腕のいい職人の確保は年々困難に。辞めるリスクが常につきまとう。</div>
+      </div>
+    </div>
+    <div class="prob-item">
+      <div class="prob-num">02</div>
+      <div>
+        <div class="prob-strong">朝からの仕込みで<br>1日が潰れる</div>
+        <div class="prob-sub">開店前の時間をすべて仕込みに費やし、経営に使う時間がない。</div>
+      </div>
+    </div>
+    <div class="prob-item">
+      <div class="prob-num">03</div>
+      <div>
+        <div class="prob-strong">捨て肉が前提の<br>原価設計になっている</div>
+        <div class="prob-sub">ブロック仕入れでは平均25%が廃棄前提。実質原価が読めない。</div>
+      </div>
+    </div>
+    <div class="prob-item">
+      <div class="prob-num">04</div>
+      <div>
+        <div class="prob-strong">高い肉は怖くて使えない<br>品質が安定しない</div>
+        <div class="prob-sub">職人の腕次第で味にムラが出る。高単価路線へ踏み出せない。</div>
+      </div>
+    </div>
+    <div class="prob-item">
+      <div class="prob-num">05</div>
+      <div>
+        <div class="prob-strong">質の高い肉を<br>安定的に仕入れられない</div>
+        <div class="prob-sub">信頼できる仕入れルートがない。産地・品質のバラつきが続く。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION BANNER -->
+<div class="sol-banner">
+  <div class="sl-label">SOLUTION</div>
+  <div class="sl-title">そのお悩み<br>MEATYで全て解決します</div>
+</div>
+
+<!-- ABOUT -->
+<section class="section fade-up">
+  <div class="label-tag">ABOUT</div>
+  <h2 class="sec-title">MEATYとは</h2>
+  <p class="sec-desc">焼肉店向けに高級和牛を、<strong>職人品質でカット・仕込み済みの状態</strong>で提供するサービスです。単なる精肉卸でも、人材派遣でも、店舗運営代行でもない——全く新しいカテゴリーです。</p>
+
+  <div class="benefits-grid">
+    <div class="ben-card">
+      <div class="b-n">01</div>
+      <span class="b-icon">🧊</span>
+      <div class="b-title">解凍後<br>すぐ提供</div>
+    </div>
+    <div class="ben-card">
+      <div class="b-n">02</div>
+      <span class="b-icon">🔪</span>
+      <div class="b-title">包丁<br>不要</div>
+    </div>
+    <div class="ben-card">
+      <div class="b-n">03</div>
+      <span class="b-icon">👨‍🍳</span>
+      <div class="b-title">職人<br>不要</div>
+    </div>
+    <div class="ben-card">
+      <div class="b-n">04</div>
+      <span class="b-icon">♻️</span>
+      <div class="b-title">ロス<br>ゼロ</div>
+    </div>
+  </div>
+
+  <div class="service-detail">
+    <div class="sd-title">WHAT WE DO</div>
+    <p>
+      これまで焼肉職人が行ってきた<br>
+      <strong>「肉の目利き・トリミング・カット」</strong><br>
+      をすべて代行。部位ごとの最適カット、不要な脂・筋・血合いの除去、歩留まり100%前提の調整まで、解凍後すぐ提供できる<strong>「完成形」</strong>でお届けします。
+    </p>
+  </div>
+</section>
+
+<!-- CTA 2 -->
+<div class="cta-block fade-up">
+  <div class="cb-label">FREE CONSULTATION</div>
+  <div class="cb-title">まずは無料相談から。<br>何度でもOKです。</div>
+  <div class="cb-sub">初期費用は一切かかりません。<br>公式LINEから気軽にご相談ください。</div>
+  <a href="#" class="btn-line">🟢 LINE追加して特典を受け取る</a>
+  <div class="cta-note-sm">登録無料 / 初期費用0円 / 相談は何度でも</div>
+</div>
+
+<!-- QUALITY -->
+<section class="section section-alt fade-up">
+  <div class="label-tag">QUALITY</div>
+  <h2 class="sec-title">肉の品質は<br>厳選した<span class="pk">最高級A5ランク</span></h2>
+  <p class="sec-desc">妥協のない品質管理で、あなたのお店に高級店と同等のクオリティを。</p>
+
+  <div class="q-cards">
+    <div class="q-card">
+      <div class="qi">🥩</div>
+      <div>
+        <div class="qt">A5ランクの品質保証</div>
+        <div class="qd">最高級ランクの食肉を原則として担保し、高級店と同等のクオリティを実現。アルバイトが調理しても味・サイズ・厚みが常に安定します。</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="qi">🏆</div>
+      <div>
+        <div class="qt">職人による厳選食材</div>
+        <div class="qd">大阪本場・鶴橋の某有名店で18年修行を積んだ職人が一つひとつ丁寧に厳選。業界随一と言われるトリミング技術で仕上げます。</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="qi">📦</div>
+      <div>
+        <div class="qt">肉以外も全て仕入れ可能</div>
+        <div class="qd">特製タレ（もみだれ・つけだれ・ホルモンたれ）、スープ・冷麺、その他一品料理まで、MEATYで一括仕入れが可能です。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="section fade-up">
+  <div class="label-tag">CASE STUDY</div>
+  <h2 class="sec-title">導入<span class="pk">事例</span></h2>
+  <p class="sec-desc">実際に導入されたお客様の声と数字での変化をご紹介します。</p>
+
+  <!-- CASE 1 -->
+  <div class="case-card">
+    <img class="case-photo"
+      src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1080&q=80"
+      alt="大阪市内 焼肉店" />
+    <div class="case-head">
+      <div class="ch-num">CASE 01</div>
+      <div class="ch-place">大阪市内のお客様</div>
+    </div>
+    <div class="case-meta-row">
+      <span class="meta-tag">開業4年目</span>
+      <span class="meta-tag">席数20</span>
+      <span class="meta-tag">中価格帯</span>
+    </div>
+    <div class="case-prob">単価がなかなか上げられず薄利多売になっていた</div>
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>自社仕入れ</th>
+            <th>MEATY</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>肉単価（1kg）</td><td>3,000円</td><td>10,000円</td></tr>
+          <tr><td>歩留まり率</td><td>70%</td><td>100%</td></tr>
+          <tr><td>提供可能量</td><td>7人前</td><td>10人前</td></tr>
+          <tr><td>一人当たり原価</td><td>429円</td><td>1,000円</td></tr>
+          <tr><td>提供価格</td><td>1,000円</td><td>1,800円</td></tr>
+          <tr><td>利益（1人前）</td><td>571円</td><td>800円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="case-point-box">
+      <div class="cp-head">📈 POINT</div>
+      <p>1人前あたりの利益率は<strong>140%と大幅に改善</strong>し、店舗の収支改善に大きく寄与。</p>
+    </div>
+    <div class="case-voice">
+      <div class="cv-label">VOICE</div>
+      <p>仕入れ単価は3倍になりましたが、全て即提供可能な状態で納品されるためロスが出ず、肉質がいいので販売単価を上げることができ、薄利多売のモデルから脱却できました。また肉質の改善に伴い高単価のアルコール類をご希望されるお客様が増え、お店全体の利益率が向上しました。あまり他の飲食店さんには使ってほしくないですが、素晴らしいサービスだと思います。</p>
+    </div>
+  </div>
+
+  <!-- CASE 2 -->
+  <div class="case-card">
+    <img class="case-photo"
+      src="https://images.unsplash.com/photo-1590301157890-4810ed352733?w=1080&q=80"
+      alt="奈良市内 焼肉店" />
+    <div class="case-head">
+      <div class="ch-num">CASE 02</div>
+      <div class="ch-place">奈良市内のお客様</div>
+    </div>
+    <div class="case-meta-row">
+      <span class="meta-tag">開業2年目</span>
+      <span class="meta-tag">席数14</span>
+      <span class="meta-tag">中価格帯</span>
+    </div>
+    <div class="case-prob">採用・教育コストが膨らみ続けていた</div>
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>自社仕入れ</th>
+            <th>MEATY</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>肉単価（10kg）</td><td>40,000円</td><td>90,000円</td></tr>
+          <tr><td>歩留まり率</td><td>70%</td><td>100%</td></tr>
+          <tr><td>職人人件費</td><td>40,000円</td><td>0円</td></tr>
+          <tr><td>合計コスト</td><td>97,143円</td><td>90,000円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="case-point-box">
+      <div class="cp-head">📈 POINT</div>
+      <p>単純な人件費だけでなく<strong>教育コスト・採用コスト・管理コストの削減</strong>が大きなメリットに。</p>
+    </div>
+    <div class="case-voice">
+      <div class="cv-label">VOICE</div>
+      <p>職人の人件費負担を減らすことができ、採用にかかっていたコストやなかなか定着せず離職者が出ることで発生していた教育コストを減らすことができました。コストをカットした分、既存の従業員にも還元できるので従業員の満足度も向上し好循環が生まれました。お客様のリピート率や口コミの評価も高まり、広告に力を入れなくてもお客様がお客様を呼んでくださる状態になり経営に対する好影響の幅広さに驚いています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA 3 -->
+<div class="cta-block fade-up">
+  <div class="cb-label">SPECIAL OFFER</div>
+  <div class="cb-title">今すぐ登録で<br>特典プレゼント中🎁</div>
+  <div class="cb-sub">公式LINEに登録すると最新情報・<br>特別キャンペーン情報を受け取れます。</div>
+  <a href="#" class="btn-line">🟢 LINE追加して特典を受け取る</a>
+  <div class="cta-note-sm">相談は何度でも無料・納得いくまで可能</div>
+</div>
+
+<!-- FOR WHO -->
+<section class="section section-alt fade-up">
+  <div class="label-tag">FOR WHO</div>
+  <h2 class="sec-title">こんな方に<br><span class="pk">効果があります</span></h2>
+  <p class="sec-desc">小〜中規模の焼肉店を中心に、幅広い方にご活用いただいています。</p>
+
+  <div class="for-list">
+    <div class="for-item">
+      <div class="fi-check">✓</div>
+      <div class="fi-text">小〜中規模の焼肉店を経営している</div>
+    </div>
+    <div class="for-item">
+      <div class="fi-check">✓</div>
+      <div class="fi-text">職人の採用・人手不足に悩んでいる</div>
+    </div>
+    <div class="for-item">
+      <div class="fi-check">✓</div>
+      <div class="fi-text">高単価路線にシフトしたい</div>
+    </div>
+    <div class="for-item">
+      <div class="fi-check">✓</div>
+      <div class="fi-text">未経験・副業で焼肉店を開業したい</div>
+    </div>
+    <div class="for-item">
+      <div class="fi-check">✓</div>
+      <div class="fi-text">質の高い肉を安定的に仕入れるルートがない</div>
+    </div>
+    <div class="for-item">
+      <div class="fi-check">✓</div>
+      <div class="fi-text">職人依存の経営から脱却したい</div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="section fade-up">
+  <div class="label-tag">HOW TO START</div>
+  <h2 class="sec-title">導入の<span class="pk">流れ</span></h2>
+  <p class="sec-desc">まずは公式LINEに登録するだけ。発注や運営とのやりとりもすべてLINEで完結します。</p>
+
+  <div class="flow-list">
+    <div class="flow-item">
+      <div class="flow-step">1</div>
+      <div class="flow-text">
+        <div class="ft-title">公式LINEに登録</div>
+        <div class="ft-desc">最新情報や特典の受け取りができます。まずはここから。</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-step">2</div>
+      <div class="flow-text">
+        <div class="ft-title">無料の個別相談</div>
+        <div class="ft-desc">相談は何度でも、納得いくまで無料で実施できます。</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-step">3</div>
+      <div class="flow-text">
+        <div class="ft-title">契約締結</div>
+        <div class="ft-desc">オンライン上で締結できます。初期費用は一切かかりません。</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-step">4</div>
+      <div class="flow-text">
+        <div class="ft-title">個別コンサル実施</div>
+        <div class="ft-desc">ご要望に応じて個別の運営コンサルを実施。お店の成功をしっかりサポート。</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-step">5</div>
+      <div class="flow-text">
+        <div class="ft-title">開業・運営開始</div>
+        <div class="ft-desc">発注や運営とのやりとりはすべて専用の公式LINEで完結。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt fade-up">
+  <div class="label-tag">FAQ</div>
+  <h2 class="sec-title">よくある<span class="pk">ご質問</span></h2>
+
+  <div class="faq-list">
+    <div class="faq-item open">
+      <div class="faq-q" onclick="toggle(this)">
+        <div class="qb">Q</div>
+        <div class="qt">導入にあたっての初期費用はかかりますか？</div>
+        <div class="arrow">▼</div>
+      </div>
+      <div class="faq-a">初期費用は一切発生しませんのでご安心ください。まずは公式LINEよりお気軽にご相談ください。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">
+        <div class="qb">Q</div>
+        <div class="qt">お肉の送料の負担はどれくらいかかりますか？</div>
+        <div class="arrow">▼</div>
+      </div>
+      <div class="faq-a">送料はご注文のロット数や配送先によって異なります。詳しくは公式LINEよりご相談ください。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">
+        <div class="qb">Q</div>
+        <div class="qt">なぜ簡易コンサルまで無料で提供しているのですか？</div>
+        <div class="arrow">▼</div>
+      </div>
+      <div class="faq-a">MEATYをご利用いただいた店舗が成功することが私たちの最大の目標だからです。導入前から一緒に考えることで、より良い結果につながると考えています。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">
+        <div class="qb">Q</div>
+        <div class="qt">未経験でも焼肉店を開業できますか？</div>
+        <div class="arrow">▼</div>
+      </div>
+      <div class="faq-a">はい。MEATYは包丁・仕込み・専門技術が不要なため、飲食未経験の方でも焼肉店を運営できます。副業としての開業実績もございます。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">
+        <div class="qb">Q</div>
+        <div class="qt">希望の部位があれば対応してもらえますか？</div>
+        <div class="arrow">▼</div>
+      </div>
+      <div class="faq-a">はい。記載の部位以外にも、ご要望に応じてご相談のうえ提供が可能です。まずはお問い合わせください。</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY -->
+<section class="section fade-up">
+  <div class="label-tag">COMPANY</div>
+  <h2 class="sec-title">運営会社</h2>
+  <div class="company-box">
+    <div class="co-row">
+      <div class="co-label">会社名</div>
+      <div class="co-value">株式会社IL</div>
+    </div>
+    <div class="co-row">
+      <div class="co-label">住所</div>
+      <div class="co-value">大阪府吹田市広芝町10-8 江坂董友ビル236</div>
+    </div>
+    <div class="co-row">
+      <div class="co-label">代表</div>
+      <div class="co-value">白原伸嗥</div>
+    </div>
+    <div class="co-row">
+      <div class="co-label">店舗</div>
+      <div class="co-value">焼肉季和〜ときわ〜<br>大阪府大阪市天王寺区上本町4丁目1-17<br>代表：東哲和</div>
+    </div>
+    <div class="co-row">
+      <div class="co-label">職人歴</div>
+      <div class="co-value">鶴橋の超有名店にて18年修行。2025年に独立。業界随一のトリミング技術を持つ。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-cta fade-up" id="line-cta">
+  <div class="fc-label">LAST CALL</div>
+  <div class="fc-title">「失敗しない」<br>焼肉屋を、始めよう。</div>
+  <div class="fc-sub">
+    公式LINEに登録して、<br>
+    無料相談・特典をお受け取りください。<br>
+    初期費用なし、相談は何度でも無料です。
+  </div>
+  <a href="#" class="btn-line-white">🟢 LINE追加して特典を受け取る</a>
+  <div class="fc-note">登録無料 ・ 初期費用0円 ・ 無料相談あり</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MEATY</div>
+  <div class="footer-copy">焼肉職人代行 ミーティ © 2025 株式会社IL</div>
+</footer>
+
+<script>
+function toggle(el) {
+  el.parentElement.classList.toggle('open');
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
